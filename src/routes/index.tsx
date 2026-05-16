@@ -8,6 +8,7 @@ import { Cursor } from "../components/fx/Cursor";
 import { Preloader } from "../components/preloader/Preloader";
 import { Nav } from "../components/nav/Nav";
 import { Hero } from "../components/hero/Hero";
+import { About } from "../components/about/About";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -35,7 +36,7 @@ function Index() {
         <Hero startKey={startKey} />
 
         {/* Phase-2 placeholders so nav links scroll smoothly */}
-        <SectionPlaceholder id="about" title="01 — About" />
+        <About />
         <SectionPlaceholder id="work" title="02 — Selected Work" />
         <SectionPlaceholder id="skills" title="03 — Skills" />
         <SectionPlaceholder id="experience" title="04 — Experience" />

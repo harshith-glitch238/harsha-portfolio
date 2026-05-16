@@ -11,9 +11,7 @@ export function getLenis() {
 export function initLenis() {
   if (typeof window === "undefined" || lenis) return lenis;
 
-  if (!gsap.plugins?.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
+  gsap.registerPlugin(ScrollTrigger);
 
   lenis = new Lenis({
     duration: 1.15,

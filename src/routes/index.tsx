@@ -11,6 +11,7 @@ import { Hero } from "../components/hero/Hero";
 import { About } from "../components/about/About";
 import { Skills } from "../components/skills/Skills";
 import { Projects } from "../components/projects/Projects";
+import { Experience } from "../components/experience/Experience";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -41,7 +42,7 @@ function Index() {
         <About />
         <Projects />
         <Skills />
-        <SectionPlaceholder id="experience" title="04 — Experience" />
+        <Experience />
         <SectionPlaceholder id="contact" title="05 — Contact" />
       </main>
     </SmoothScrollProvider>

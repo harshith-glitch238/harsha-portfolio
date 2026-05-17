@@ -10,6 +10,7 @@ import { Nav } from "../components/nav/Nav";
 import { Hero } from "../components/hero/Hero";
 import { About } from "../components/about/About";
 import { Skills } from "../components/skills/Skills";
+import { Projects } from "../components/projects/Projects";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -38,7 +39,7 @@ function Index() {
 
         {/* Phase-2 placeholders so nav links scroll smoothly */}
         <About />
-        <SectionPlaceholder id="work" title="02 — Selected Work" />
+        <Projects />
         <Skills />
         <SectionPlaceholder id="experience" title="04 — Experience" />
         <SectionPlaceholder id="contact" title="05 — Contact" />

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMagnetic } from "../../hooks/useMagnetic";
+import { useScramble } from "../../hooks/useScramble";
 import { StatusPill } from "../ui-cinema/StatusPill";
 import { getLenis } from "../../lib/lenis";
 
@@ -81,6 +82,7 @@ function NavLink({
   onSelect: (id: string) => void;
 }) {
   const ref = useMagnetic<HTMLButtonElement>(0.18);
+  const labelRef = useScramble<HTMLSpanElement>(label, { duration: 22 });
   return (
     <button
       ref={ref}
@@ -88,7 +90,7 @@ function NavLink({
       onClick={() => onSelect(id)}
       className="font-mono group relative px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
     >
-      {label}
+      <span ref={labelRef}>{label}</span>
       <span className="pointer-events-none absolute inset-x-3 -bottom-px h-px origin-left scale-x-0 bg-grad transition-transform duration-500 group-hover:scale-x-100" />
     </button>
   );

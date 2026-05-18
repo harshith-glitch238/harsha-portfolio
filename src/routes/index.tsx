@@ -12,6 +12,7 @@ import { About } from "../components/about/About";
 import { Skills } from "../components/skills/Skills";
 import { Projects } from "../components/projects/Projects";
 import { Experience } from "../components/experience/Experience";
+import { Contact } from "../components/contact/Contact";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -43,29 +44,8 @@ function Index() {
         <Projects />
         <Skills />
         <Experience />
-        <SectionPlaceholder id="contact" title="05 — Contact" />
+        <Contact />
       </main>
     </SmoothScrollProvider>
-  );
-}
-
-function SectionPlaceholder({ id, title }: { id: string; title: string }) {
-  return (
-    <section
-      id={id}
-      className="relative flex min-h-[80vh] items-center border-t border-white/5 px-6 lg:px-10"
-    >
-      <div className="mx-auto w-full max-w-[1600px]">
-        <div className="font-mono mb-6 text-[11px] tracking-[0.3em] text-white/40">
-          {title}
-        </div>
-        <h2
-          className="font-display max-w-3xl text-white/85"
-          style={{ fontSize: "clamp(2rem, 5vw, 4.5rem)", letterSpacing: "-0.03em", lineHeight: 0.95 }}
-        >
-          Coming next — <span className="text-grad">{title.split("—")[1]?.trim()}</span> built on the same motion system.
-        </h2>
-      </div>
-    </section>
   );
 }

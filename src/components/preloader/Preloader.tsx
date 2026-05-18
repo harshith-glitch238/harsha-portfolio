@@ -37,15 +37,24 @@ export function Preloader({ onDone }: Props) {
     const tl = gsap.timeline({
       onComplete: () => {
         wordTl.kill();
+        const numEl = numRef.current;
+        const wordsEl = wordsRef.current;
+        const topEl = topRef.current;
+        const botEl = botRef.current;
+        const finish = () => {
+          setHidden(true);
+          onDone();
+        };
+        if (!numEl || !wordsEl || !topEl || !botEl) {
+          finish();
+          return;
+        }
         // Exit choreography
         const exit = gsap.timeline({
-          onComplete: () => {
-            setHidden(true);
-            onDone();
-          },
+          onComplete: finish,
         });
         exit
-          .to([numRef.current, wordsRef.current], {
+          .to([numEl, wordsEl], {
             yPercent: -120,
             opacity: 0,
             duration: 0.7,
@@ -53,12 +62,12 @@ export function Preloader({ onDone }: Props) {
             stagger: 0.05,
           })
           .to(
-            topRef.current,
+            topEl,
             { yPercent: -100, duration: 1.1, ease: "expo.inOut" },
             "-=0.3"
           )
           .to(
-            botRef.current,
+            botEl,
             { yPercent: 100, duration: 1.1, ease: "expo.inOut" },
             "<"
           );

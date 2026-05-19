@@ -184,3 +184,86 @@
   }
   .animate-drift { animation: drift 18s ease-in-out infinite; }
 }
+
+@layer utilities {
+  /* Editorial typography scale — fluid, responsive, premium. */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+  .h-1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 6vw, 5.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+  .h-2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--bone) 55%, transparent);
+  }
+  .lead {
+    font-family: var(--font-sans);
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    color: color-mix(in oklab, var(--bone) 78%, transparent);
+    max-width: 60ch;
+  }
+
+  /* Glass reflection — subtle highlight for cards / surfaces. */
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.015) 40%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 30px 60px -20px rgba(0, 0, 0, 0.55),
+      0 10px 30px -10px rgba(232, 0, 45, 0.12);
+  }
+  .glass-sheen {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 65%
+    );
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  /* Soft pulsing glow used on accents. */
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.55; filter: blur(20px); }
+    50%      { opacity: 0.95; filter: blur(28px); }
+  }
+  .animate-glow { animation: glow-pulse 3.6s var(--ease-expo) infinite; }
+}

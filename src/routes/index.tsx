@@ -4,6 +4,8 @@ import { SmoothScrollProvider } from "../components/fx/SmoothScrollProvider";
 import { Grain } from "../components/fx/Grain";
 import { Vignette } from "../components/fx/Vignette";
 import { AmbientGlow } from "../components/fx/AmbientGlow";
+import { MeshBackground } from "../components/fx/MeshBackground";
+import { Bloom } from "../components/fx/Bloom";
 import { Cursor } from "../components/fx/Cursor";
 import { Preloader } from "../components/preloader/Preloader";
 import { Nav } from "../components/nav/Nav";
@@ -31,9 +33,11 @@ function Index() {
     <SmoothScrollProvider>
       <Preloader onDone={() => setReady(true)} />
       <Cursor />
+      <MeshBackground />
+      <AmbientGlow />
+      <Bloom />
       <Grain />
       <Vignette />
-      <AmbientGlow />
       <Nav />
 
       <main className="relative z-[5]">

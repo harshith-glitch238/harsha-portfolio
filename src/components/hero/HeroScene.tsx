@@ -146,6 +146,8 @@ function CinematicLights() {
 export function HeroScene() {
   const [enabled, setEnabled] = useState(false);
   const [particleCount, setParticleCount] = useState(700);
+  const [visible, setVisible] = useState(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -153,6 +155,18 @@ export function HeroScene() {
     const small = window.matchMedia("(max-width: 640px)").matches;
     setEnabled(!reduce);
     setParticleCount(small ? 250 : 700);
+  }, []);
+
+  // Pause the canvas render loop when the hero scrolls off-screen.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([e]) => setVisible(e.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   if (!enabled) {
@@ -169,19 +183,22 @@ export function HeroScene() {
   }
 
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 5.4], fov: 45 }}
-      gl={{ antialias: true, alpha: true }}
-      className="!absolute inset-0"
-    >
-      <CinematicLights />
-      <CameraRig />
-      <Core />
-      <Icosahedron />
-      <OrbitalRing radius={2.3} tilt={0.7} color="#ffd700" speed={0.22} />
-      <OrbitalRing radius={2.7} tilt={-0.4} color="#ff6b35" speed={-0.16} />
-      <Particles count={particleCount} />
-    </Canvas>
+    <div ref={wrapRef} className="absolute inset-0">
+      <Canvas
+        dpr={[1, 1.5]}
+        camera={{ position: [0, 0, 5.4], fov: 45 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        frameloop={visible ? "always" : "never"}
+        className="!absolute inset-0"
+      >
+        <CinematicLights />
+        <CameraRig />
+        <Core />
+        <Icosahedron />
+        <OrbitalRing radius={2.3} tilt={0.7} color="#ffd700" speed={0.22} />
+        <OrbitalRing radius={2.7} tilt={-0.4} color="#ff6b35" speed={-0.16} />
+        <Particles count={particleCount} />
+      </Canvas>
+    </div>
   );
 }

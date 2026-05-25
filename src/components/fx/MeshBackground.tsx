@@ -41,8 +41,7 @@ export function MeshBackground() {
         ref={a}
         className="absolute top-[-20%] left-[-10%] size-[70vmax] rounded-full"
         style={{
-          background:
-            "radial-gradient(circle at 30% 30%, rgba(232,0,45,0.28), transparent 60%)",
+          background: "radial-gradient(circle at 30% 30%, rgba(232,0,45,0.28), transparent 60%)",
           filter: "blur(80px)",
         }}
       />
@@ -50,8 +49,7 @@ export function MeshBackground() {
         ref={b}
         className="absolute bottom-[-25%] right-[-15%] size-[65vmax] rounded-full"
         style={{
-          background:
-            "radial-gradient(circle at 60% 60%, rgba(255,107,53,0.22), transparent 65%)",
+          background: "radial-gradient(circle at 60% 60%, rgba(255,107,53,0.22), transparent 65%)",
           filter: "blur(90px)",
         }}
       />
@@ -59,8 +57,7 @@ export function MeshBackground() {
         ref={c}
         className="absolute top-[40%] left-[30%] size-[45vmax] rounded-full"
         style={{
-          background:
-            "radial-gradient(circle, rgba(255,215,0,0.10), transparent 70%)",
+          background: "radial-gradient(circle, rgba(255,215,0,0.10), transparent 70%)",
           filter: "blur(120px)",
         }}
       />
@@ -71,8 +68,7 @@ export function MeshBackground() {
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
           backgroundSize: "80px 80px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+          maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
         }}
       />
     </div>

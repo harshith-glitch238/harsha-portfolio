@@ -20,8 +20,8 @@ const TIMELINE: Entry[] = [
   {
     year: "2026",
     period: "Present",
-    role: "Independent Engineer",
-    org: "Studio Harshith",
+    role: "1st Year",
+    org: "Malla Reddy College of Engineering",
     location: "Hyderabad, IN",
     summary:
       "Shipping AI-native interfaces and cinematic web experiences for founders and design-led teams worldwide.",
@@ -29,9 +29,9 @@ const TIMELINE: Entry[] = [
     tag: "NOW",
   },
   {
-    year: "2025",
+    year: "2027",
     period: "Jun → Dec",
-    role: "Founding Frontend",
+    role: "2nd Year",
     org: "Apex Telemetry",
     location: "Remote",
     summary:
@@ -40,9 +40,9 @@ const TIMELINE: Entry[] = [
     tag: "BUILD",
   },
   {
-    year: "2024",
+    year: "2028",
     period: "Aug → May",
-    role: "AI Research Intern",
+    role: "3rd Year",
     org: "Synapse Labs",
     location: "Bengaluru, IN",
     summary:
@@ -51,9 +51,9 @@ const TIMELINE: Entry[] = [
     tag: "RESEARCH",
   },
   {
-    year: "2023",
+    year: "2029",
     period: "Year One",
-    role: "CS Engineering",
+    role: "4thYear",
     org: "B.Tech · Hyderabad",
     location: "Hyderabad, IN",
     summary:
@@ -105,7 +105,8 @@ export function Experience() {
         scrub: 0.6,
         onUpdate: (s) => {
           if (fillRef.current) fillRef.current.style.transform = `scaleY(${s.progress})`;
-          if (dotRef.current) dotRef.current.style.transform = `translate(-50%, ${s.progress * 100}%)`;
+          if (dotRef.current)
+            dotRef.current.style.transform = `translate(-50%, ${s.progress * 100}%)`;
 
           // determine active entry by closest node
           const railRect = railRef.current?.getBoundingClientRect();
@@ -118,7 +119,10 @@ export function Experience() {
             const r = el.getBoundingClientRect();
             const c = r.top + r.height / 2;
             const d = Math.abs(c - cursorY);
-            if (d < bestDist) { bestDist = d; nearest = i; }
+            if (d < bestDist) {
+              bestDist = d;
+              nearest = i;
+            }
           });
           setActive((prev) => (prev === nearest ? prev : nearest));
         },
@@ -142,7 +146,7 @@ export function Experience() {
               duration: 1.1,
               ease: "expo.out",
               scrollTrigger: { trigger: entry, start: "top 78%" },
-            }
+            },
           );
         }
         if (year) {
@@ -155,7 +159,7 @@ export function Experience() {
               duration: 1,
               ease: "expo.out",
               scrollTrigger: { trigger: entry, start: "top 80%" },
-            }
+            },
           );
         }
         if (node) {
@@ -168,7 +172,7 @@ export function Experience() {
               duration: 0.8,
               ease: "back.out(1.6)",
               scrollTrigger: { trigger: entry, start: "top 78%" },
-            }
+            },
           );
         }
         if (items.length) {
@@ -182,7 +186,7 @@ export function Experience() {
               ease: "expo.out",
               stagger: 0.06,
               scrollTrigger: { trigger: entry, start: "top 72%" },
-            }
+            },
           );
         }
       });
@@ -265,7 +269,10 @@ export function Experience() {
               >
                 {/* year column */}
                 <div data-year className="col-span-12 pl-16 md:col-span-2 md:pl-0">
-                  <div className="font-display tabular text-white/80" style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)", lineHeight: 1 }}>
+                  <div
+                    className="font-display tabular text-white/80"
+                    style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)", lineHeight: 1 }}
+                  >
                     {e.year}
                   </div>
                   <div className="font-mono mt-2 text-[10px] tracking-[0.3em] text-white/40">
@@ -280,18 +287,21 @@ export function Experience() {
                     "absolute top-2 left-[22px] z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border md:left-[calc(16.666%-7px)]",
                     active === i
                       ? "border-[color:var(--red)] bg-[color:var(--ink)]"
-                      : "border-white/25 bg-[color:var(--ink)]"
+                      : "border-white/25 bg-[color:var(--ink)]",
                   )}
                   style={
                     active === i
-                      ? { boxShadow: "0 0 0 4px rgba(232,0,45,0.18), 0 0 24px rgba(255,107,53,0.55)" }
+                      ? {
+                          boxShadow:
+                            "0 0 0 4px rgba(232,0,45,0.18), 0 0 24px rgba(255,107,53,0.55)",
+                        }
                       : undefined
                   }
                 >
                   <span
                     className={cn(
                       "h-1.5 w-1.5 rounded-full transition-all duration-500",
-                      active === i ? "bg-grad scale-100" : "bg-white/30 scale-50"
+                      active === i ? "bg-grad scale-100" : "bg-white/30 scale-50",
                     )}
                   />
                 </div>
@@ -301,7 +311,7 @@ export function Experience() {
                   <div
                     className={cn(
                       "group relative overflow-hidden rounded-2xl border bg-[color:var(--ink-2)]/60 p-6 backdrop-blur-sm transition-all duration-700 lg:p-8",
-                      active === i ? "border-white/20" : "border-white/8"
+                      active === i ? "border-white/20" : "border-white/8",
                     )}
                   >
                     {/* hover gradient */}
@@ -309,7 +319,7 @@ export function Experience() {
                       aria-hidden
                       className={cn(
                         "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700",
-                        active === i && "opacity-100"
+                        active === i && "opacity-100",
                       )}
                       style={{
                         background:
@@ -321,7 +331,9 @@ export function Experience() {
                       <span
                         className={cn(
                           "inline-block h-1.5 w-1.5 rounded-full transition-all",
-                          active === i ? "bg-[color:var(--red)] shadow-[0_0_10px_var(--red)]" : "bg-white/25"
+                          active === i
+                            ? "bg-[color:var(--red)] shadow-[0_0_10px_var(--red)]"
+                            : "bg-white/25",
                         )}
                       />
                       {e.tag}
@@ -362,7 +374,7 @@ export function Experience() {
                     <div
                       className={cn(
                         "absolute bottom-0 left-0 h-px w-full origin-left transition-transform duration-1000",
-                        active === i ? "scale-x-100" : "scale-x-0"
+                        active === i ? "scale-x-100" : "scale-x-0",
                       )}
                     >
                       <div className="bg-grad h-full w-full" />

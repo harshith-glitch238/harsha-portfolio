@@ -9,7 +9,7 @@ export type SplitResult = {
 
 export function splitChars(
   el: HTMLElement,
-  opts: { preserveWhitespace?: boolean } = {}
+  opts: { preserveWhitespace?: boolean } = {},
 ): SplitResult {
   const original = el.innerHTML;
   const text = el.textContent ?? "";

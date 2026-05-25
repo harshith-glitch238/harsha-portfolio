@@ -14,11 +14,19 @@ import { LazySection } from "../components/util/LazySection";
 
 // Code-split below-the-fold sections; each is mounted only when its
 // placeholder scrolls near the viewport. Cuts initial JS substantially.
-const About = lazy(() => import("../components/about/About").then(m => ({ default: m.About })));
-const Projects = lazy(() => import("../components/projects/Projects").then(m => ({ default: m.Projects })));
-const Skills = lazy(() => import("../components/skills/Skills").then(m => ({ default: m.Skills })));
-const Experience = lazy(() => import("../components/experience/Experience").then(m => ({ default: m.Experience })));
-const Contact = lazy(() => import("../components/contact/Contact").then(m => ({ default: m.Contact })));
+const About = lazy(() => import("../components/about/About").then((m) => ({ default: m.About })));
+const Projects = lazy(() =>
+  import("../components/projects/Projects").then((m) => ({ default: m.Projects })),
+);
+const Skills = lazy(() =>
+  import("../components/skills/Skills").then((m) => ({ default: m.Skills })),
+);
+const Experience = lazy(() =>
+  import("../components/experience/Experience").then((m) => ({ default: m.Experience })),
+);
+const Contact = lazy(() =>
+  import("../components/contact/Contact").then((m) => ({ default: m.Contact })),
+);
 
 export const Route = createFileRoute("/")({
   component: Index,

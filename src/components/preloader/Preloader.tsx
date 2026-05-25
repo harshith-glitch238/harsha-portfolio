@@ -29,9 +29,11 @@ export function Preloader({ onDone }: Props) {
         .to({}, { duration: 0.5 });
     });
 
+    // Document.fonts is a Host interface in lib.dom; avoid redeclaring it.
+    type DocWithFonts = { fonts?: { ready: Promise<void> } };
+
     // Use fonts.ready + a minimum duration so we never flash
-    const fontsReady =
-      (document as any).fonts?.ready ?? Promise.resolve();
+    const fontsReady = (document as unknown as DocWithFonts).fonts?.ready ?? Promise.resolve();
     const minTime = new Promise((r) => setTimeout(r, 1800));
 
     const tl = gsap.timeline({
@@ -61,16 +63,8 @@ export function Preloader({ onDone }: Props) {
             ease: "expo.in",
             stagger: 0.05,
           })
-          .to(
-            topEl,
-            { yPercent: -100, duration: 1.1, ease: "expo.inOut" },
-            "-=0.3"
-          )
-          .to(
-            botEl,
-            { yPercent: 100, duration: 1.1, ease: "expo.inOut" },
-            "<"
-          );
+          .to(topEl, { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "-=0.3")
+          .to(botEl, { yPercent: 100, duration: 1.1, ease: "expo.inOut" }, "<");
       },
     });
 
@@ -99,11 +93,7 @@ export function Preloader({ onDone }: Props) {
   if (hidden) return null;
 
   return (
-    <div
-      ref={rootRef}
-      className="fixed inset-0 z-[200] pointer-events-none"
-      aria-hidden
-    >
+    <div ref={rootRef} className="fixed inset-0 z-[200] pointer-events-none" aria-hidden>
       {/* Two split panels */}
       <div
         ref={topRef}
@@ -120,8 +110,7 @@ export function Preloader({ onDone }: Props) {
       <div
         className="absolute inset-0 z-[1] opacity-60"
         style={{
-          background:
-            "radial-gradient(60% 50% at 50% 60%, rgba(232,0,45,0.35), transparent 70%)",
+          background: "radial-gradient(60% 50% at 50% 60%, rgba(232,0,45,0.35), transparent 70%)",
         }}
       />
 

@@ -73,7 +73,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Harshith Gampa — Frontend Engineer & AI Builder" },
-      { name: "description", content: "Portfolio of Harshith Gampa — cinematic frontend engineer and AI builder based in Hyderabad." },
+      {
+        name: "description",
+        content:
+          "Portfolio of Harshith Gampa — cinematic frontend engineer and AI builder based in Hyderabad.",
+      },
       { name: "author", content: "Harshith Gampa" },
       { property: "og:title", content: "Harshith Gampa — Portfolio" },
       { property: "og:description", content: "Cinematic frontend engineer and AI builder." },
@@ -84,7 +88,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://api.fontshare.com" },
       { rel: "preconnect", href: "https://cdn.fontshare.com", crossOrigin: "" },
-      { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&f[]=jetbrains-mono@400,500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&f[]=jetbrains-mono@400,500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

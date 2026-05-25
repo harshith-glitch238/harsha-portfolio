@@ -30,12 +30,17 @@ export function Cursor() {
     const qsx = gsap.quickTo(ring, "scaleX", { duration: 0.4, ease: "expo.out" });
     const qsy = gsap.quickTo(ring, "scaleY", { duration: 0.4, ease: "expo.out" });
 
-    let lastX = 0, lastY = 0, lastT = performance.now();
+    let lastX = 0,
+      lastY = 0,
+      lastT = performance.now();
 
     const onMove = (e: PointerEvent) => {
-      qxD(e.clientX); qyD(e.clientY);
-      qxR(e.clientX); qyR(e.clientY);
-      qxT(e.clientX); qyT(e.clientY);
+      qxD(e.clientX);
+      qyD(e.clientY);
+      qxR(e.clientX);
+      qyR(e.clientY);
+      qxT(e.clientX);
+      qyT(e.clientY);
       const now = performance.now();
       const dt = Math.max(1, now - lastT);
       const dx = e.clientX - lastX;
@@ -45,14 +50,17 @@ export function Cursor() {
       qrot(angle);
       qsx(1 + v * 0.35);
       qsy(1 - v * 0.18);
-      lastX = e.clientX; lastY = e.clientY; lastT = now;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastT = now;
     };
 
     const setState = (hovered: boolean, label?: string) => {
       gsap.to(ring, {
         scale: hovered ? 1.8 : 1,
         borderColor: hovered ? "rgba(255,107,53,0.9)" : "rgba(255,255,255,0.35)",
-        duration: 0.5, ease: "expo.out",
+        duration: 0.5,
+        ease: "expo.out",
       });
       gsap.to(dot, { scale: hovered ? 0.4 : 1, duration: 0.4, ease: "expo.out" });
       if (labelRef.current) {
@@ -113,7 +121,9 @@ export function Cursor() {
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[100] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
         style={{
-          width: 36, height: 36, borderRadius: "50%",
+          width: 36,
+          height: 36,
+          borderRadius: "50%",
           border: "1px solid rgba(255,255,255,0.35)",
         }}
       >

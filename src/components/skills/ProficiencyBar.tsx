@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 type Props = { name: string; pct: number };
 
@@ -10,73 +10,55 @@ export function ProficiencyBar({ name, pct }: Props) {
   const headRef = useRef<HTMLDivElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    if (!rowRef.current || !fillRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
+  useGSAP(() => {
+    // Critical Initialization: Replaced scaleX configuration with absolute width management
+    gsap.set(fillRef.current, { width: "0%" });
+    gsap.set(headRef.current, { opacity: 0, y: 5 });
 
-    const ctx = gsap.context(() => {
-      gsap.set(fillRef.current, { scaleX: 0, transformOrigin: "left center" });
-      gsap.set(headRef.current, { opacity: 0, y: 10 });
+    const obj = { v: 0 };
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: rowRef.current!,
+        start: "top 90%",
+        end: "top 60%",
+        scrub: 0.8, // Smoother scrub
+      },
+    });
 
-      const obj = { v: 0 };
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: rowRef.current!,
-          start: "top 85%",
-          end: "top 50%",
-          scrub: 0.6,
-        },
-      });
-
-      tl.to(headRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0)
-        .to(
-          fillRef.current,
-          { scaleX: pct / 100, duration: 1.0, ease: "expo.out" },
-          0
-        )
-        .to(
-          obj,
-          {
-            v: pct,
-            duration: 1.0,
-            ease: "expo.out",
-            onUpdate: () => {
-              if (numRef.current) numRef.current.textContent = String(Math.round(obj.v)).padStart(2, "0");
-            },
+    tl.to(headRef.current, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0)
+      // Critical Adjustment: Animating the width property maintains exact geometric border-radius curves
+      .to(fillRef.current, { width: `${pct}%`, duration: 1.2, ease: "power3.out" }, 0)
+      .to(
+        obj,
+        {
+          v: pct,
+          duration: 1.2,
+          ease: "power3.out",
+          onUpdate: () => {
+            if (numRef.current)
+              numRef.current.textContent = String(Math.round(obj.v)).padStart(2, "0");
           },
-          0
-        );
-    }, rowRef);
-
-    return () => ctx.revert();
-  }, [pct]);
+        },
+        0,
+      );
+  }, { scope: rowRef, dependencies: [pct] });
 
   return (
-    <div ref={rowRef}>
-      <div ref={headRef} className="mb-2 flex items-end justify-between">
-        <span className="text-sm text-white/80">{name}</span>
-        <span className="font-mono text-[11px] tracking-[0.2em] text-white/55">
-          <span ref={numRef} className="tabular text-white">00</span>
-          <span className="ml-0.5 text-white/40">%</span>
+    <div ref={rowRef} className="group">
+      <div ref={headRef} className="mb-3 flex items-baseline justify-between">
+        <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-white/50 transition-colors duration-500 group-hover:text-white/80">{name}</span>
+        <span className="font-mono text-[12px] text-white/40">
+          <span ref={numRef} className="text-white/80">00</span>%
         </span>
       </div>
-      <div className="relative h-[3px] w-full overflow-hidden bg-white/[0.06]">
-        {/* Tick marks */}
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 1px, transparent 1px 10%)",
-          }}
-        />
+      <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-white/[0.04]">
         <div
           ref={fillRef}
-          className="relative h-full w-full"
+          className="relative h-full w-full rounded-full"
           style={{
-            background:
-              "linear-gradient(90deg, var(--red), var(--orange) 55%, var(--gold))",
-            boxShadow: "0 0 18px rgba(232,0,45,0.55)",
+            // Using your exact palette, but applied smoothly without ticks
+            background: "linear-gradient(90deg, var(--red), var(--orange) 70%, var(--gold))",
+            boxShadow: "0 0 12px rgba(255,107,53,0.2)",
           }}
         />
       </div>

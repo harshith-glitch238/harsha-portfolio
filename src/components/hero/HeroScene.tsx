@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -17,7 +17,7 @@ function CameraRig() {
   }, []);
 
   useFrame((state, dt) => {
-    const k = Math.min(1, dt * 1.6);
+    const k = Math.min(1, dt * 0.55);
     current.current.x += (target.current.x - current.current.x) * k;
     current.current.y += (target.current.y - current.current.y) * k;
     const t = state.clock.elapsedTime;
@@ -32,13 +32,20 @@ function Icosahedron() {
   const mesh = useRef<THREE.Mesh>(null!);
   useFrame((_, dt) => {
     if (!mesh.current) return;
-    mesh.current.rotation.y += dt * 0.1;
-    mesh.current.rotation.x += dt * 0.04;
+    mesh.current.rotation.y += dt * 0.035;
+    mesh.current.rotation.x += dt * 0.012;
   });
   return (
     <mesh ref={mesh}>
       <icosahedronGeometry args={[1.7, 1]} />
-      <meshBasicMaterial color={"#e8002d"} wireframe transparent opacity={0.55} />
+      <meshBasicMaterial
+        color={"#ff1744"}
+        wireframe
+        transparent
+        opacity={0.18}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
     </mesh>
   );
 }
@@ -48,18 +55,43 @@ function Core() {
   useFrame((state) => {
     if (!mesh.current) return;
     const t = state.clock.elapsedTime;
-    const s = 1 + Math.sin(t * 1.4) * 0.04;
+    const s = 1 + Math.sin(t * 1.4) * 0.035;
     mesh.current.scale.setScalar(s);
   });
   return (
     <mesh ref={mesh}>
-      <sphereGeometry args={[0.55, 48, 48]} />
-      <meshStandardMaterial
-        color={"#ff6b35"}
-        emissive={"#ff6b35"}
-        emissiveIntensity={1.4}
-        roughness={0.2}
-        metalness={0.6}
+      <sphereGeometry args={[0.26, 32, 32]} />
+      <meshBasicMaterial
+        color={"#ff7a2f"}
+        transparent
+        opacity={0.54}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
+function CoreGlow() {
+  const glow = useRef<THREE.Mesh>(null!);
+  useFrame((state) => {
+    if (!glow.current) return;
+    const t = state.clock.elapsedTime;
+    const scale = 1.9 + Math.sin(t * 1.8) * 0.03;
+    glow.current.scale.setScalar(scale);
+  });
+  return (
+    <mesh scale={1.6} ref={glow} renderOrder={0}>
+      <sphereGeometry args={[0.42, 32, 32]} />
+      <meshBasicMaterial
+        color={"#ff9a4d"}
+        transparent
+        opacity={0.09}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+        side={THREE.BackSide}
+        toneMapped={false}
       />
     </mesh>
   );
@@ -72,14 +104,45 @@ function OrbitalRing({ radius = 2.4, tilt = 0.6, color = "#ffd700", speed = 0.25
   });
   return (
     <mesh ref={ref} rotation={[tilt, 0, 0]}>
-      <torusGeometry args={[radius, 0.005, 16, 200]} />
-      <meshBasicMaterial color={color} transparent opacity={0.55} />
+      <torusGeometry args={[radius, 0.008, 16, 220]} />
+      <meshBasicMaterial
+        color={color}
+        transparent
+        opacity={0.08}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
     </mesh>
   );
 }
 
-function Particles({ count = 700 }: { count?: number }) {
+function Particles({ count = 800 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null!);
+  const circleTexture = useMemo(() => {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.clearRect(0, 0, size, size);
+      const gradient = ctx.createRadialGradient(
+        size / 2,
+        size / 2,
+        0,
+        size / 2,
+        size / 2,
+        size / 2,
+      );
+      gradient.addColorStop(0, "rgba(255,255,255,1)");
+      gradient.addColorStop(0.55, "rgba(255,255,255,0.75)");
+      gradient.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+    }
+    return new THREE.CanvasTexture(canvas);
+  }, []);
+
   const positions = useRef<Float32Array>(
     (() => {
       const arr = new Float32Array(count * 3);
@@ -92,7 +155,7 @@ function Particles({ count = 700 }: { count?: number }) {
         arr[i * 3 + 2] = r * Math.cos(phi);
       }
       return arr;
-    })()
+    })(),
   );
 
   useFrame((_, dt) => {
@@ -108,12 +171,14 @@ function Particles({ count = 700 }: { count?: number }) {
         <bufferAttribute attach="attributes-position" args={[positions.current, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.014}
-        color={"#ffd700"}
+        map={circleTexture}
+        size={0.045}
+        color={"#ffcc66"}
         transparent
-        opacity={0.6}
+        opacity={0.45}
         sizeAttenuation
         depthWrite={false}
+        alphaTest={0.01}
       />
     </points>
   );
@@ -161,10 +226,9 @@ export function HeroScene() {
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([e]) => setVisible(e.isIntersecting),
-      { rootMargin: "100px" }
-    );
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      rootMargin: "100px",
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -191,12 +255,14 @@ export function HeroScene() {
         frameloop={visible ? "always" : "never"}
         className="!absolute inset-0"
       >
+        <fog attach="fog" args={["#050505", 4.5, 9]} />
         <CinematicLights />
         <CameraRig />
+        <CoreGlow />
         <Core />
         <Icosahedron />
-        <OrbitalRing radius={2.3} tilt={0.7} color="#ffd700" speed={0.22} />
-        <OrbitalRing radius={2.7} tilt={-0.4} color="#ff6b35" speed={-0.16} />
+        <OrbitalRing radius={3.15} tilt={-0.52} color="#ff8a3d" speed={-0.025} />
+        <OrbitalRing radius={2.7} tilt={-0.52} color="#ffd700" speed={-0.04} />
         <Particles count={particleCount} />
       </Canvas>
     </div>

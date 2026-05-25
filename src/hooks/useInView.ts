@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
  * (within `rootMargin`). Once entered, stays true unless `once` is false.
  */
 export function useInView<T extends Element = HTMLDivElement>(
-  options: { rootMargin?: string; threshold?: number; once?: boolean } = {}
+  options: { rootMargin?: string; threshold?: number; once?: boolean } = {},
 ) {
   const { rootMargin = "200px", threshold = 0, once = true } = options;
   const ref = useRef<T | null>(null);
@@ -28,7 +28,7 @@ export function useInView<T extends Element = HTMLDivElement>(
           }
         }
       },
-      { rootMargin, threshold }
+      { rootMargin, threshold },
     );
     io.observe(el);
     return () => io.disconnect();

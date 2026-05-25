@@ -2,20 +2,48 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { splitChars } from "../../lib/splitText";
+import profilePhoto from "../../assets/me.png";
 
 const STATS = [
   { k: "18", l: "AGE · YRS" },
   { k: "06+", l: "LANGUAGES" },
-  { k: "20+", l: "PROJECTS" },
-  { k: "∞", l: "CURIOSITY" },
+  { k: "1st", l: "YEAR · CS ENG" },
+  { k: "9+", l: "TARGET CGPA" },
 ];
 
 const FACTS: [string, string][] = [
-  ["LOCATION", "Hyderabad · IN"],
-  ["FOCUS", "Frontend · AI · Systems"],
+  ["LOCATION", "Hyderabad · IN · GMT+5:30"],
+  ["FOCUS", "Frontend · AI · Product"],
+  ["READING", "UI/UX · Graphic Design"],
   ["STATUS", "Open to collaborations"],
-  ["STACK", "React · TS · Three · Python"],
 ];
+
+const FactItem = ({ label, value }: { label: string; value: string }) => (
+  <div data-fact className="border-l border-white/10 pl-4">
+    <div className="font-mono text-[9px] tracking-[0.35em] text-white/40">{label}</div>
+    <div className="mt-1.5 text-sm text-white/85">{value}</div>
+  </div>
+);
+
+const StatItem = ({ stat, label }: { stat: string; label: string }) => (
+  <div data-stat className="relative">
+    <div
+      className="font-display text-white tabular-nums"
+      style={{
+        fontSize: "clamp(2rem, 3.8vw, 3.4rem)",
+        letterSpacing: "-0.04em",
+        lineHeight: 1,
+      }}
+    >
+      {stat}
+    </div>
+    <div className="font-mono mt-2 text-[9px] tracking-[0.32em] text-white/45">
+      {label}
+    </div>
+    {/* Matching the premium gradient from earlier */}
+    <div className="mt-3 h-px w-10 bg-gradient-to-r from-[color:var(--red)] via-[color:var(--orange)] to-[color:var(--gold)]" />
+  </div>
+);
 
 export function About() {
   const rootRef = useRef<HTMLElement>(null);
@@ -59,7 +87,11 @@ export function About() {
       if (eye) tl.to(eye.chars, { yPercent: 0, duration: 0.9, stagger: 0.02 });
       tl.to(lineRef.current, { scaleX: 1, duration: 1.0, ease: "power3.inOut" }, "-=0.7");
       if (head) tl.to(head.chars, { yPercent: 0, duration: 1.2, stagger: 0.025 }, "-=0.85");
-      tl.to(portraitRef.current, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.4 }, "-=1.0")
+      tl.to(
+        portraitRef.current,
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.4 },
+        "-=1.0",
+      )
         .to(paraRef.current, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.0 }, "-=1.05")
         .to(statItems, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, "-=0.85")
         .to(factItems, { opacity: 1, y: 0, duration: 0.7, stagger: 0.06 }, "-=0.7");
@@ -104,66 +136,58 @@ export function About() {
 
       <div className="relative z-[1] mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <div ref={eyebrowRef} className="font-mono mb-6 inline-block overflow-hidden text-[10px] tracking-[0.4em] text-white/55">
-            [ 01 — ABOUT · OPERATOR PROFILE ]
+          <div
+            ref={eyebrowRef}
+            className="font-mono mb-6 inline-block overflow-hidden text-[10px] tracking-[0.4em] text-white/55"
+          >
+            [ 01 — ABOUT · PROFILE ]
           </div>
 
           <div ref={lineRef} className="mb-10 h-px w-40 bg-gradient-to-r from-[color:var(--red)] via-[color:var(--orange)] to-[color:var(--gold)]" />
 
           <h2
             ref={headlineRef}
-            className="font-display font-medium text-white"
+            className="font-display font-medium text-white max-w-[15ch] drop-shadow-[0_10_60px_rgba(0,0,0,0.45)] "
             style={{
-              fontSize: "clamp(2.2rem, 5.4vw, 5.4rem)",
-              letterSpacing: "-0.035em",
-              lineHeight: 0.95,
+              fontSize: "clamp(2.16rem, 4.68vw, 5.22rem)",
+              letterSpacing: "-0.042em",
+              lineHeight: 0.92,
             }}
-          >
-            Engineer by training, builder by instinct — shipping cinematic web experiences from Hyderabad.
+          >Building digital products with design, code,<br />and AI.
           </h2>
 
-          <p ref={paraRef} className="mt-8 max-w-2xl text-base text-white/65 sm:text-lg">
-            I'm <span className="text-white">Harshith Gampa</span>, an 18-year-old CS engineering
-            student obsessed with the seam between{" "}
-            <span className="text-grad font-medium">design</span>,{" "}
-            <span className="text-grad font-medium">performance</span>, and{" "}
-            <span className="text-grad font-medium">intelligence</span>. I build interfaces that move
-            with intent — React, TypeScript, Three.js, GSAP — and explore AI/ML systems that turn
-            raw data into useful tools.
+          <p ref={paraRef} className="mt-8 max-w-[58ch] text-base text-white/65 sm:text-lg will-change-[filter,transform]">
+            I'm <span className="text-white">Harshith Gampa</span>, a Computer Science student
+            focused on creating modern web experiences and practical AI projects. I turn ideas into
+            polished products using <span className="text-white">React</span>,{" "}
+            <span className="text-white">TypeScript</span>, and emerging AI tools—focusing on
+            interfaces that feel <span className="text-grad font-medium">intentional</span> ,
+            perform smoothly, and create real value.
+            <br />
+            <br />
+            Currently exploring frontend engineering, AI systems, and product design.
           </p>
 
           <div ref={factsRef} className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 sm:max-w-xl">
             {FACTS.map(([k, v]) => (
-              <div key={k} data-fact className="border-l border-white/10 pl-4">
-                <div className="font-mono text-[9px] tracking-[0.35em] text-white/40">{k}</div>
-                <div className="mt-1.5 text-sm text-white/85">{v}</div>
-              </div>
+              <FactItem key={k} label={k} value={v} />
             ))}
           </div>
 
           <div ref={statsRef} className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.l} data-stat className="relative">
-                <div
-                  className="font-display text-white"
-                  style={{ fontSize: "clamp(2rem, 3.8vw, 3.4rem)", letterSpacing: "-0.04em", lineHeight: 1 }}
-                >
-                  {s.k}
-                </div>
-                <div className="font-mono mt-2 text-[9px] tracking-[0.32em] text-white/45">{s.l}</div>
-                <div className="mt-3 h-px w-10 bg-gradient-to-r from-[color:var(--red)] to-transparent" />
-              </div>
+              <StatItem key={s.l} stat={s.k} label={s.l} />
             ))}
           </div>
         </div>
 
-        <div className="relative lg:col-span-5">
+        <div className="relative lg:col-span-5 flex items-center justify-center">
           <div
             ref={portraitRef}
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-white/10"
+            className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-white/10 will-change-[filter,transform]"
             style={{
               background:
-                "radial-gradient(80% 80% at 30% 20%, rgba(232,0,45,0.45), transparent 60%), radial-gradient(60% 60% at 80% 80%, rgba(255,215,0,0.25), transparent 65%), linear-gradient(160deg, #1a0008, #06060c)",
+                "radial-gradient(80% 80% at 30% 20%, rgba(232,0,45,0.18), transparent 60%), radial-gradient(60% 60% at 80% 80%, rgba(255,215,0,0.25), transparent 65%), linear-gradient(160deg, #1a0008, #06060c)",
             }}
           >
             <div
@@ -174,28 +198,58 @@ export function About() {
                   "repeating-linear-gradient(0deg, rgba(255,255,255,0.6) 0 1px, transparent 1px 3px)",
               }}
             />
-            {(["tl","tr","bl","br"] as const).map((c) => (
+            {(["tl", "tr", "bl", "br"] as const).map((c) => (
               <span
                 key={c}
                 aria-hidden
-                className={`absolute size-5 border-[color:var(--red)]/70 ${
-                  c === "tl" ? "left-3 top-3 border-l border-t" :
-                  c === "tr" ? "right-3 top-3 border-r border-t" :
-                  c === "bl" ? "bottom-3 left-3 border-b border-l" :
-                  "bottom-3 right-3 border-b border-r"
-                }`}
+                className={`absolute size-5 border-[color:var(--red)]/70 ${c === "tl"
+                  ? "left-3 top-3 border-l border-t"
+                  : c === "tr"
+                    ? "right-3 top-3 border-r border-t"
+                    : c === "bl"
+                      ? "bottom-3 left-3 border-b border-l"
+                      : "bottom-3 right-3 border-b border-r"
+                  }`}
               />
             ))}
-            <div className="absolute inset-0 flex items-center justify-center">
+            <div className="absolute inset-0">
+              <img
+                src={profilePhoto}
+                alt="Harshith"
+                className="
+                  h-full
+                  w-full
+                  object-cover
+                  object-[center_28%]
+                  scale-[1.00]
+                  transition-transform
+                  duration-700
+                  hover:scale-[1.03]
+                "
+              />
+
+              {/* cinematic dark overlay */}
               <div
-                className="font-display text-white/95"
-                style={{ fontSize: "clamp(6rem, 14vw, 12rem)", letterSpacing: "-0.06em", lineHeight: 1 }}
-              >
-                HG
-              </div>
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08) 35%, transparent)",
+                  boxShadow: "0 40px 120px rgba(0,0,0,.45), inset 0 0 140px rgba(232,0,45,.08)",
+                }}
+              />
+
+              {/* subtle glow */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  boxShadow: "inset 0 0 140px rgba(232,0,45,.12)",
+                }}
+              />
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between">
-              <span className="font-mono text-[9px] tracking-[0.35em] text-white/55">SUBJECT · HG_01</span>
+              <span className="font-mono text-[9px] tracking-[0.35em] text-white/55">
+                SUBJECT · HG_01
+              </span>
               <span className="flex items-center gap-2 font-mono text-[9px] tracking-[0.35em] text-white/55">
                 <span className="inline-block size-1.5 animate-breathe rounded-full bg-[color:var(--status)]" />
                 LIVE
@@ -203,14 +257,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="absolute -left-4 top-10 hidden items-center gap-2 rounded-full border border-white/10 bg-[color:var(--ink-2)]/80 px-4 py-2 backdrop-blur md:flex">
-            <span className="inline-block size-1.5 rounded-full bg-[color:var(--gold)]" />
-            <span className="font-mono text-[10px] tracking-[0.3em] text-white/75">SHIPPING · DAILY</span>
-          </div>
-          <div className="absolute -right-4 bottom-16 hidden items-center gap-2 rounded-full border border-white/10 bg-[color:var(--ink-2)]/80 px-4 py-2 backdrop-blur md:flex">
-            <span className="inline-block size-1.5 rounded-full bg-[color:var(--red)]" />
-            <span className="font-mono text-[10px] tracking-[0.3em] text-white/75">AI · R&amp;D</span>
-          </div>
+
         </div>
       </div>
     </section>

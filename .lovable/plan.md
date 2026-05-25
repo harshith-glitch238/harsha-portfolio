@@ -1,4 +1,3 @@
-
 # Harshith Gampa — Cinematic Portfolio (Full Site Plan)
 
 A single-page, dark, F1-inspired cinematic portfolio with a cohesive motion system. Built on **Vite + React + TypeScript** (Lovable doesn't run Next.js; same component code, same libraries, no SSR needed for a portfolio).
@@ -30,6 +29,7 @@ signature gradient  linear-gradient(135deg, #e8002d, #ff6b35, #ffd700)
 Typography: **Clash Display** (H1/H2 editorial), **General Sans** (body), **JetBrains Mono** (meta/labels). Loaded via Fontshare. Large display sizes, tight tracking on headings, generous leading on body.
 
 Global easings (one language across the whole site):
+
 ```text
 expoOut   cubic-bezier(0.16, 1, 0.3, 1)
 power4Out cubic-bezier(0.22, 1, 0.36, 1)
@@ -139,6 +139,7 @@ Files: `Hero.tsx`, `HeroScene.tsx`, `HeroCopy.tsx`, `HeroMarquee.tsx`, `HeroMeta
 - Click expands the panel into a fullscreen detail overlay: image scales, background blurs, copy sequences in — closes with the inverse choreography
 
 Realistic placeholder projects (we'll wire real content when you provide it):
+
 1. **Velocity** — premium typing speed app w/ analytics (React, Web Workers)
 2. **Lumen** — AI productivity copilot (Next-style API patterns, OpenAI)
 3. **Cadence** — habit & decision tracker (offline-first, IndexedDB)

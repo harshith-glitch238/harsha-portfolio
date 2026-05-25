@@ -58,7 +58,7 @@ export function Nav() {
           HG<span className="text-grad">.</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 md:flex items-center gap-1">
           {links.map((l) => (
             <NavLink key={l.id} {...l} onSelect={scrollTo} />
           ))}

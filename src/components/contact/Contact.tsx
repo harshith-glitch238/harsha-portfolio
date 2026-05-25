@@ -59,7 +59,7 @@ export function Contact() {
           duration: 1.4,
           ease: "expo.out",
           scrollTrigger: { trigger: cardRef.current, start: "top 80%" },
-        }
+        },
       );
 
       // Floating particles
@@ -171,21 +171,26 @@ export function Contact() {
               lineHeight: 0.92,
             }}
           >
-            Let&rsquo;s build something rare.
+            Let&rsquo;s build{" "}
+            <br />
+            something rare.
           </h2>
 
           <p className="contact-meta mt-8 max-w-md text-base leading-relaxed text-white/55">
-            Currently accepting two collaborations for Q3. Selective, deliberate, and built with the same precision you see here.
+            Currently accepting two collaborations for Q3. Selective, deliberate, and built with the
+            same precision you see here.
           </p>
 
           <div className="contact-meta mt-12 space-y-4">
             {[
-              ["EMAIL", "hello@studio.dev"],
-              ["TELEGRAM", "@studio"],
-              ["LOCATION", "Remote · GMT+2"],
+              ["EMAIL", "harshithgampa22@gmail.com"],
+              ["X / TWITTER", "@Harshith7813"],
+              ["LOCATION", "Remote · IST (GMT+5:30)"],
             ].map(([k, v]) => (
               <div key={k} className="flex items-baseline gap-6 border-b border-white/5 pb-3">
-                <span className="font-mono w-24 text-[10px] tracking-[0.3em] text-white/35">{k}</span>
+                <span className="font-mono w-24 text-[10px] tracking-[0.3em] text-white/35">
+                  {k}
+                </span>
                 <span className="text-sm text-white/80">{v}</span>
               </div>
             ))}
@@ -211,11 +216,7 @@ export function Contact() {
             <div className="font-mono mb-8 flex items-center justify-between text-[10px] tracking-[0.3em] text-white/40">
               <span>TRANSMISSION / 001</span>
               <span className="flex items-center gap-2">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e8002d] opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#e8002d]" />
-                </span>
-                CHANNEL OPEN
+                
               </span>
             </div>
 
@@ -249,7 +250,7 @@ export function Contact() {
 
                 <div className="flex items-center justify-between pt-2">
                   <span className="font-mono text-[10px] tracking-[0.3em] text-white/35">
-                    ENCRYPTED · END-TO-END
+                    DIRECT · NO THIRD-PARTY
                   </span>
                   <button
                     ref={submitRef}
@@ -262,8 +263,7 @@ export function Contact() {
                       aria-hidden
                       className="absolute inset-0 rounded-full"
                       style={{
-                        background:
-                          "linear-gradient(135deg, #e8002d 0%, #ff6b35 100%)",
+                        background: "linear-gradient(135deg, #e8002d 0%, #ff6b35 100%)",
                         boxShadow: "0 12px 40px -12px rgba(232,0,45,0.7)",
                       }}
                     />
@@ -358,7 +358,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
     gsap.fromTo(
       ref.current,
       { opacity: 0, y: 20, filter: "blur(16px)" },
-      { opacity: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "expo.out" }
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "expo.out" },
     );
     const path = ref.current.querySelector("path");
     if (path) {
@@ -366,7 +366,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
       gsap.fromTo(
         path,
         { strokeDasharray: len, strokeDashoffset: len },
-        { strokeDashoffset: 0, duration: 1.1, ease: "expo.out", delay: 0.15 }
+        { strokeDashoffset: 0, duration: 1.1, ease: "expo.out", delay: 0.15 },
       );
     }
   }, []);
@@ -416,8 +416,20 @@ function Tick({ className = "" }: { className?: string }) {
 
 function Arrow() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform duration-500 group-hover:translate-x-1">
-      <path d="M1 7H13M13 7L8 2M13 7L8 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      className="transition-transform duration-500 group-hover:translate-x-1"
+    >
+      <path
+        d="M1 7H13M13 7L8 2M13 7L8 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

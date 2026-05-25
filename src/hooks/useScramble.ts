@@ -4,7 +4,7 @@ const GLYPHS = "!<>-_\\/[]{}—=+*^?#________";
 
 export function useScramble<T extends HTMLElement = HTMLElement>(
   text: string,
-  opts: { duration?: number; trigger?: "hover" | "mount" } = {}
+  opts: { duration?: number; trigger?: "hover" | "mount" } = {},
 ) {
   const ref = useRef<T | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -38,7 +38,9 @@ export function useScramble<T extends HTMLElement = HTMLElement>(
       }
       el.innerHTML = output;
       if (complete === queueRef.current.length) {
-        rafRef.current && cancelAnimationFrame(rafRef.current);
+        if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current);
+        }
         rafRef.current = null;
         return;
       }

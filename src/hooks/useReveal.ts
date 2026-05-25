@@ -26,7 +26,7 @@ type Options = {
  */
 export function useReveal<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T | null>,
-  opts: Options = {}
+  opts: Options = {},
 ) {
   const { y = 40, stagger = 0.08, start = "top 85%", selector, duration = DUR.md } = opts;
 
@@ -55,7 +55,7 @@ export function useReveal<T extends HTMLElement = HTMLElement>(
             start,
             once: true,
           },
-        }
+        },
       );
     }, el);
 

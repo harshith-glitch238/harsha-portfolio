@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
 
@@ -68,14 +68,14 @@
   --radius: 0.5rem;
 
   /* cinematic palette */
-  --ink:    #06060c;
-  --ink-2:  #0a0a0f;
+  --ink: #06060c;
+  --ink-2: #0a0a0f;
   --hero-dark: #0d0005;
   --maroon: #1a0008;
-  --red:    #e8002d;
+  --red: #e8002d;
   --orange: #ff6b35;
-  --gold:   #ffd700;
-  --bone:   #ffffff;
+  --gold: #ffd700;
+  --bone: #ffffff;
   --status: #10b981;
 
   --background: var(--ink);
@@ -94,8 +94,8 @@
   --accent-foreground: #0a0a0f;
   --destructive: #ff2d4d;
   --destructive-foreground: var(--bone);
-  --border: rgba(255,255,255,0.08);
-  --input: rgba(255,255,255,0.08);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
   --ring: var(--red);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -108,7 +108,7 @@
   --sidebar-primary-foreground: var(--bone);
   --sidebar-accent: var(--orange);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: rgba(255,255,255,0.08);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-ring: var(--red);
 
   /* Easings */
@@ -117,16 +117,13 @@
   --ease-swift: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.dark {
-  /* Site is dark by default — keep .dark identical so shadcn components render correctly. */
-}
-
 @layer base {
   * {
     border-color: var(--color-border);
   }
 
-  html, body {
+  html,
+  body {
     background-color: var(--ink);
     color: var(--bone);
     font-family: var(--font-sans);
@@ -134,31 +131,54 @@
     text-rendering: optimizeLegibility;
   }
 
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-  .lenis.lenis-stopped { overflow: clip; }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
 
-  ::selection { background: var(--red); color: var(--bone); }
+  ::selection {
+    background: var(--red);
+    color: var(--bone);
+  }
 
-  body { cursor: none; }
-  @media (pointer: coarse) { body { cursor: auto; } }
+  body {
+    cursor: none;
+  }
+  @media (pointer: coarse) {
+    body {
+      cursor: auto;
+    }
+  }
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
-  .font-mono { font-family: var(--font-mono); }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
   .text-grad {
-    background: linear-gradient(135deg, var(--red), var(--orange) 55%, var(--gold));
+    background: linear-gradient(135deg, #e8002d 0%, #ff4d1a 40%, #f0f0f0 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .bg-grad {
-    background: linear-gradient(135deg, var(--red), var(--orange) 55%, var(--gold));
+    background: linear-gradient(135deg, #c1121f 0%, #e85d04 55%, #ffba08 100%);
   }
   .hairline {
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
   }
   .mask-clip {
     overflow: hidden;
@@ -169,20 +189,39 @@
     display: inline-block;
     will-change: transform;
   }
-  .tabular { font-variant-numeric: tabular-nums; }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 
   @keyframes breathe {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50%      { opacity: 1;   transform: scale(1.15); }
+    0%,
+    100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
   }
-  .animate-breathe { animation: breathe 2.4s var(--ease-expo) infinite; }
+  .animate-breathe {
+    animation: breathe 2.4s var(--ease-expo) infinite;
+  }
 
   @keyframes drift {
-    0%   { transform: translate3d(-5%, -5%, 0); }
-    50%  { transform: translate3d(5%, 3%, 0); }
-    100% { transform: translate3d(-5%, -5%, 0); }
+    0% {
+      transform: translate3d(-5%, -5%, 0);
+    }
+    50% {
+      transform: translate3d(5%, 3%, 0);
+    }
+    100% {
+      transform: translate3d(-5%, -5%, 0);
+    }
   }
-  .animate-drift { animation: drift 18s ease-in-out infinite; }
+  .animate-drift {
+    animation: drift 18s ease-in-out infinite;
+  }
 }
 
 @layer utilities {
@@ -262,8 +301,17 @@
 
   /* Soft pulsing glow used on accents. */
   @keyframes glow-pulse {
-    0%, 100% { opacity: 0.55; filter: blur(20px); }
-    50%      { opacity: 0.95; filter: blur(28px); }
+    0%,
+    100% {
+      opacity: 0.55;
+      filter: blur(20px);
+    }
+    50% {
+      opacity: 0.95;
+      filter: blur(28px);
+    }
   }
-  .animate-glow { animation: glow-pulse 3.6s var(--ease-expo) infinite; }
+  .animate-glow {
+    animation: glow-pulse 3.6s var(--ease-expo) infinite;
+  }
 }

@@ -23,75 +23,41 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     index: "001",
-    title: "Velocity OS",
-    subtitle: "AI-native operating layer",
+    title: "Spinly",
+    subtitle: "Web Based Random Choice Maker",
     summary:
-      "A real-time multi-agent runtime that orchestrates LLM workflows with sub-second telemetry, streaming UI, and adaptive routing across providers.",
-    tags: ["AI/ML", "Realtime", "Systems"],
-    year: "2025",
-    role: "Lead Engineer",
-    stack: ["TypeScript", "Rust", "Edge Functions", "WebSockets"],
+      "An interactive random choice tool designed to simplify decisions through smooth animations and instant selection.",
+    tags: ["Spin Wheel", "Decision Maker", "Randomizer"],
+    year: "2026",
+    role: "Front-end Developer",
+    stack: ["html", "css", "javascript"],
     metric: [
-      { label: "Latency", value: "42ms" },
-      { label: "Throughput", value: "9.4k/s" },
-      { label: "Uptime", value: "99.98%" },
+      { label: "Decision Modes", value: "3+" },
+      { label: "Choice Capacity", value: "100+" },
+      { label: "Animations", value: "Smooth" },
     ],
-    gradient: "radial-gradient(120% 80% at 20% 20%, #e8002d33 0%, transparent 60%), radial-gradient(120% 80% at 80% 80%, #ff6b3533 0%, transparent 55%)",
+    gradient:
+      "radial-gradient(120% 80% at 20% 20%, #e8002d33 0%, transparent 60%), radial-gradient(120% 80% at 80% 80%, #ff6b3533 0%, transparent 55%)",
     accent: "#e8002d",
   },
   {
     index: "002",
-    title: "Apex Telemetry",
-    subtitle: "F1-grade race analytics",
+    title: "TypeFlow",
+    subtitle: "Web Based Typing Speed Test",
     summary:
-      "Cinematic data visualization platform translating raw CAN-bus telemetry into broadcast-ready interactive overlays — built for engineers, designed for storytellers.",
-    tags: ["Data Viz", "WebGL", "Motion"],
-    year: "2025",
-    role: "Creative Engineer",
-    stack: ["Three.js", "GSAP", "D3", "Cloudflare"],
+      "A responsive typing speed application with real-time WPM tracking, accuracy analysis, and performance insights.",
+    tags: ["Typing Test", "Speed Test"],
+    year: "2026",
+    role: "Front-end Developer",
+    stack: ["html", "css", "javascript"],
     metric: [
-      { label: "FPS", value: "120" },
-      { label: "Channels", value: "248" },
-      { label: "Sample", value: "1kHz" },
+      { label: "Live WPM", value: "Real-time" },
+      { label: "Accuracy", value: "Tracked" },
+      { label: "Test Modes", value: "Multiple" },
     ],
-    gradient: "radial-gradient(120% 80% at 80% 20%, #ff6b3540 0%, transparent 60%), radial-gradient(120% 80% at 20% 80%, #ffd70022 0%, transparent 55%)",
+    gradient:
+      "radial-gradient(120% 80% at 80% 20%, #ff6b3540 0%, transparent 60%), radial-gradient(120% 80% at 20% 80%, #ffd70022 0%, transparent 55%)",
     accent: "#ff6b35",
-  },
-  {
-    index: "003",
-    title: "Noir Commerce",
-    subtitle: "Luxury storefront engine",
-    summary:
-      "Headless commerce platform with cinematic product theatre — scroll-pinned reveals, predictive prefetch, and a checkout that closes in three keystrokes.",
-    tags: ["Commerce", "SSR", "Design"],
-    year: "2024",
-    role: "Full-Stack",
-    stack: ["TanStack", "Postgres", "Stripe", "Lenis"],
-    metric: [
-      { label: "LCP", value: "0.8s" },
-      { label: "CVR", value: "+38%" },
-      { label: "AOV", value: "+22%" },
-    ],
-    gradient: "radial-gradient(120% 80% at 30% 70%, #ffd70028 0%, transparent 60%), radial-gradient(120% 80% at 70% 30%, #e8002d33 0%, transparent 55%)",
-    accent: "#ffd700",
-  },
-  {
-    index: "004",
-    title: "Synapse Studio",
-    subtitle: "Generative design canvas",
-    summary:
-      "Collaborative infinite-canvas tool where designers prompt, paint, and refine with realtime model inference — every brushstroke streamed to the GPU.",
-    tags: ["Creative", "GPU", "Collab"],
-    year: "2024",
-    role: "Founding Engineer",
-    stack: ["WebGPU", "CRDT", "Diffusion", "Yjs"],
-    metric: [
-      { label: "Peers", value: "64" },
-      { label: "Infer", value: "180ms" },
-      { label: "Canvas", value: "∞" },
-    ],
-    gradient: "radial-gradient(120% 80% at 50% 30%, #e8002d33 0%, transparent 60%), radial-gradient(120% 80% at 30% 80%, #ff6b3528 0%, transparent 55%)",
-    accent: "#ff4d6d",
   },
 ];
 
@@ -149,7 +115,7 @@ export function Projects() {
         ease: "none",
         scrollTrigger: {
           trigger: section,
-          start: "top top",
+          start: "top+=72 top",
           end: () => "+=" + getDistance(),
           pin: true,
           scrub: 0.8,
@@ -190,7 +156,7 @@ export function Projects() {
                 end: "left 30%",
                 scrub: true,
               },
-            }
+            },
           );
           gsap.to(media, {
             xPercent: -8,
@@ -221,7 +187,7 @@ export function Projects() {
                 end: "left 30%",
                 scrub: true,
               },
-            }
+            },
           );
         }
 
@@ -242,7 +208,7 @@ export function Projects() {
                 start: "left 60%",
                 toggleActions: "play none none reverse",
               },
-            }
+            },
           );
         }
 
@@ -262,7 +228,7 @@ export function Projects() {
                 start: "left 55%",
                 toggleActions: "play none none reverse",
               },
-            }
+            },
           );
         });
       });
@@ -289,7 +255,7 @@ export function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/5 bg-[color:var(--ink)]"
+      className="relative min-h-[115vh] overflow-hidden border-t border-white/5 bg-[color:var(--ink)]"
     >
       {/* HUD grid */}
       <div
@@ -306,7 +272,7 @@ export function Projects() {
         {/* Top header */}
         <div
           ref={headerRef}
-          className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-end justify-between px-6 pt-24 lg:px-10"
+          className="pointer-events-none absolute top-0 left-0 right-0 z-20 flex items-end justify-between px-6 pt-20 lg:px-10"
         >
           <div>
             <div
@@ -331,7 +297,9 @@ export function Projects() {
 
           <div className="font-mono hidden flex-col items-end gap-2 text-[11px] tracking-[0.3em] text-white/45 md:flex">
             <div>
-              <span ref={counterRef} className="text-white tabular">01</span>
+              <span ref={counterRef} className="text-white tabular">
+                01
+              </span>
               <span className="mx-2 opacity-40">/</span>
               <span className="tabular">{String(PROJECTS.length).padStart(2, "0")}</span>
             </div>
@@ -342,28 +310,28 @@ export function Projects() {
         {/* Track */}
         <div
           ref={trackRef}
-          className="flex h-full items-center will-change-transform"
+          className="flex h-full items-center pt-51 lg:pt-59 will-change-transform"
           style={{ width: "max-content" }}
         >
-          <div className="w-[14vw] shrink-0" />
+          <div className="w-[18vw] lg:w-[20vw] shrink-0" />
           {PROJECTS.map((p, i) => (
             <ProjectPanel key={p.index} project={p} isActive={active === i} />
           ))}
-          <div className="w-[14vw] shrink-0" />
+          <div className="w-[18vw] lg:w-[20vw] shrink-0" />
         </div>
 
         {/* Bottom progress rail */}
-        <div className="pointer-events-none absolute bottom-8 left-0 right-0 z-20 px-6 lg:px-10">
-          <div className="flex items-center gap-4">
-            <div className="font-mono text-[10px] tracking-[0.3em] text-white/40">PROGRESS</div>
-            <div className="relative h-px flex-1 overflow-hidden bg-white/10">
+        <div className="pointer-events-none absolute -bottom-12 left-0 right-0 z-20 px-6 lg:px-10">
+          <div className="flex items-center gap-3">
+            <div className="font-mono text-[10px] tracking-[0.24em] text-white/40">PROGRESS</div>
+            <div className="relative  h-px flex-1 overflow-hidden bg-white/10">
               <div
                 ref={progressRef}
-                className="bg-grad h-full origin-left will-change-transform"
+                className="bg-grad  h-full origin-left will-change-transform"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>
-            <div className="font-mono text-[10px] tracking-[0.3em] text-white/40">
+            <div className="font-mono text-[10px] tracking-[0.24em] text-white/40">
               {PROJECTS[active]?.title.toUpperCase()}
             </div>
           </div>
@@ -374,7 +342,7 @@ export function Projects() {
 }
 
 function ProjectPanel({ project, isActive }: { project: Project; isActive: boolean }) {
-  const magRef = useMagnetic<HTMLDivElement>(0.12);
+  const magRef = useMagnetic<HTMLDivElement>(0.08);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
 
@@ -405,20 +373,26 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
   return (
     <article
       data-panel
-      className="relative flex h-[78vh] w-[78vw] shrink-0 items-center px-6 lg:w-[72vw] lg:px-10"
+      className="relative flex h-[66vh] w-[66vw] shrink-0 items-center px-6 lg:w-[72vw] lg:px-10"
     >
-      <div
-        ref={magRef}
-        className="relative grid h-full w-full grid-cols-1 gap-8 lg:grid-cols-12"
+      <div 
+        ref={magRef} 
+        className={cn(
+          "relative grid h-full w-full grid-cols-1 lg:grid-cols-12",
+          "overflow-hidden rounded-[32px]",
+          "border border-white/10",
+          "bg-[rgba(255,255,255,0.02)] backdrop-blur-[2px]",
+          "transition-all duration-700",
+          isActive && "border-white/18 shadow-[0_0_40px_rgba(255,255,255,0.04)]"
+        )}
       >
         {/* Media */}
         <div
           ref={cardRef}
           data-cursor="hover"
           className={cn(
-            "group relative col-span-1 overflow-hidden rounded-3xl border border-white/10 lg:col-span-7",
-            "bg-[color:var(--ink-2)] transition-[border-color] duration-700",
-            isActive && "border-white/20"
+            "group relative col-span-1 overflow-hidden lg:col-span-7",
+            "bg-[color:var(--ink-2)]",
           )}
         >
           {/* layered background */}
@@ -427,16 +401,6 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
             className="absolute inset-0 will-change-transform"
             style={{ background: project.gradient }}
           />
-          {/* mesh lines */}
-          <div
-            aria-hidden
-            className="absolute inset-0 opacity-[0.08]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
           {/* index */}
           <div className="font-mono absolute top-6 left-6 z-10 text-[11px] tracking-[0.3em] text-white/45">
             <span className="text-white/80">{project.index}</span>
@@ -444,21 +408,21 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
             <span>{project.year}</span>
           </div>
           {/* corner ticks */}
-          <Tick className="top-3 left-3" />
-          <Tick className="top-3 right-3 rotate-90" />
-          <Tick className="bottom-3 left-3 -rotate-90" />
-          <Tick className="bottom-3 right-3 rotate-180" />
+          <Tick className="top-3 left-4 rotate-90" />
+          <Tick className="top-3 right-3 rotate-180" />
+          <Tick className="bottom-4 left-4" />
+          <Tick className="bottom-4 right-3 rotate-270" />
 
           {/* big number */}
           <div
-            className="font-display absolute -bottom-6 right-6 select-none text-white/[0.04]"
+            className="font-display absolute -bottom-4 right-7 select-none text-white/[0.04]"
             style={{ fontSize: "clamp(10rem, 22vw, 22rem)", lineHeight: 0.85 }}
           >
             {project.index}
           </div>
 
           {/* metrics */}
-          <div className="absolute bottom-6 left-6 right-6 z-10 flex flex-wrap gap-x-8 gap-y-3">
+          <div className="absolute bottom-5 left-15 right-5 z-10 flex flex-wrap gap-x-8 gap-y-3">
             {project.metric.map((m) => (
               <div data-meta key={m.label} className="font-mono">
                 <div className="text-[10px] tracking-[0.3em] text-white/40">{m.label}</div>
@@ -479,8 +443,23 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
         </div>
 
         {/* Copy */}
-        <div data-inner className="col-span-1 flex flex-col justify-center lg:col-span-5">
-          <div data-meta className="font-mono mb-5 flex items-center gap-3 text-[10px] tracking-[0.3em] text-white/45">
+        <div 
+          data-inner 
+            className="
+              col-span-1
+              flex flex-col justify-between
+              px-8 py-6
+              lg:col-span-5 lg:px-10 lg:py-10
+              border-l border-white/6
+              bg-gradient-to-r
+              from-white/[0.02]
+              to-transparent
+            "
+        >
+          <div
+            data-meta
+            className="font-mono flex items-center gap-3 text-[10px] tracking-[0.3em] text-white/45"
+          >
             <span
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{ background: project.accent, boxShadow: `0 0 12px ${project.accent}` }}
@@ -489,7 +468,7 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
           </div>
           <h3
             data-title
-            className="font-display mb-4 overflow-hidden text-white"
+            className="font-display mb-2 overflow-hidden text-white"
             style={{
               fontSize: "clamp(2.2rem, 4.5vw, 4rem)",
               letterSpacing: "-0.035em",
@@ -498,14 +477,14 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
           >
             {project.title}
           </h3>
-          <div data-meta className="mb-6 text-base text-white/55">
+          <div data-meta className="text-sm text-white/35 tracking-wide uppercase font-mono">
             {project.subtitle}
           </div>
-          <p data-meta className="mb-8 max-w-md text-[15px] leading-relaxed text-white/65">
+          <p data-meta className="max-w-md text-[15px] leading-[1.75] text-white/70">
             {project.summary}
           </p>
 
-          <div data-meta className="mb-8 flex flex-wrap gap-2">
+          <div data-meta className="flex flex-wrap gap-2">
             {project.stack.map((s) => (
               <span
                 key={s}
@@ -519,21 +498,27 @@ function ProjectPanel({ project, isActive }: { project: Project; isActive: boole
           <div data-meta>
             <button
               data-cursor="hover"
-              className="group relative inline-flex items-center gap-3 text-sm tracking-wide text-white/80 hover:text-white"
+              className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/15 px-5 py-2.5 text-[12px] font-mono uppercase tracking-[0.2em] text-white/70 transition-all duration-500 hover:border-white/35 hover:text-white"
+              style={{
+                boxShadow: `0 0 0 0 ${project.accent}`,
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow = `0 0 18px ${project.accent}40`;
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow = `0 0 0 0 ${project.accent}`;
+              }}
             >
-              <span className="relative">
-                View case study
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-grad transition-transform duration-500 group-hover:scale-x-0" />
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-white transition-transform duration-500 delay-100 group-hover:scale-x-100" />
-              </span>
-              <span
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 transition-all duration-500 group-hover:border-white/40 group-hover:rotate-45"
-                style={{ boxShadow: `0 0 0 0 ${project.accent}` }}
+              View Case Study
+              <svg
+                width="9"
+                height="9"
+                viewBox="0 0 10 10"
+                fill="none"
+                className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               >
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-              </span>
+                <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
             </button>
           </div>
         </div>
@@ -557,15 +542,14 @@ function BorderTrace({ accent, active }: { accent: string; active: boolean }) {
       aria-hidden
       className={cn(
         "pointer-events-none absolute inset-0 rounded-3xl transition-opacity duration-700",
-        active ? "opacity-100" : "opacity-40"
+        active ? "opacity-100" : "opacity-40",
       )}
       style={{
-        background: `linear-gradient(135deg, ${accent}00, ${accent}55, ${accent}00) border-box`,
-        WebkitMask:
-          "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+        background: "transparent",
+        WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
         WebkitMaskComposite: "xor",
         maskComposite: "exclude",
-        padding: "1px",
+        padding: "0",
       }}
     />
   );

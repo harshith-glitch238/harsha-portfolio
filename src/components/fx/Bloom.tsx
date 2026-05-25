@@ -17,8 +17,7 @@ export function Bloom() {
       <div
         className="absolute -bottom-[20vh] left-1/2 h-[40vh] w-[100vw] -translate-x-1/2 rounded-[100%]"
         style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(232,0,45,0.10), transparent 70%)",
+          background: "radial-gradient(ellipse at center, rgba(232,0,45,0.10), transparent 70%)",
           filter: "blur(60px)",
           mixBlendMode: "screen",
         }}

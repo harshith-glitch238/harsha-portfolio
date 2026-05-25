@@ -8,10 +8,10 @@ import { getLenis } from "../../lib/lenis";
 type Props = { startKey: number };
 
 const ROLES = [
-  "Full-Stack Developer",
+  "Making machines do unreasonable things",
   "AI/ML Enthusiast",
-  "CS Engineering Student",
-  "Open Source Contributor",
+  "CS Engineering · Hyderabad",
+  "Obsessed with low-level abstractions",
 ];
 
 function useTypewriter(words: string[], { type = 55, hold = 1400, erase = 28 } = {}) {
@@ -61,11 +61,12 @@ export function HeroCopy({ startKey }: Props) {
   useEffect(() => {
     if (!firstRef.current || !lastRef.current) return;
     const a = splitChars(firstRef.current);
-    const b = splitChars(lastRef.current);
     const eye = eyebrowRef.current ? splitChars(eyebrowRef.current) : null;
+    const b = lastRef.current;
 
-    gsap.set([...a.chars, ...b.chars], { yPercent: 115 });
+    gsap.set(a.chars, { yPercent: 115 });
     if (eye) gsap.set(eye.chars, { yPercent: 115 });
+    gsap.set(b, { yPercent: 115 });
     gsap.set(typerRef.current, { opacity: 0, y: 18 });
     gsap.set(taglineRef.current, { opacity: 0, y: 14, filter: "blur(6px)" });
     gsap.set(ctaRef.current, { opacity: 0, y: 14 });
@@ -76,7 +77,7 @@ export function HeroCopy({ startKey }: Props) {
 
     if (eye) tl.to(eye.chars, { yPercent: 0, duration: 0.9, stagger: 0.018 });
     tl.to(a.chars, { yPercent: 0, duration: 1.35, stagger: 0.04 }, "-=0.55")
-      .to(b.chars, { yPercent: 0, duration: 1.35, stagger: 0.04 }, "-=1.1")
+      .to(b, { yPercent: 0, duration: 1.35 }, "-=1.1")
       .to(typerRef.current, { opacity: 1, y: 0, duration: 0.9 }, "-=0.75")
       .to(taglineRef.current, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.0 }, "-=0.7")
       .to(ctaRef.current, { opacity: 1, y: 0, duration: 0.8 }, "-=0.65")
@@ -85,7 +86,6 @@ export function HeroCopy({ startKey }: Props) {
     return () => {
       tl.kill();
       a.cleanup();
-      b.cleanup();
       eye?.cleanup();
     };
   }, [startKey]);
@@ -97,40 +97,46 @@ export function HeroCopy({ startKey }: Props) {
 
   return (
     <div className="relative z-[2] mx-auto w-full max-w-[1600px] px-6 text-center lg:px-10">
-      {/* Eyebrow / telemetry strip */}
+      {/* Top accent line */}
       <div
         ref={eyebrowRef}
-        className="font-mono mx-auto mb-6 flex items-center justify-center gap-3 text-[10px] tracking-[0.4em] text-white/55"
-      >
-        <span className="inline-block size-1.5 animate-breathe rounded-full bg-[color:var(--status)]" />
-        <span>SYS · ONLINE</span>
-        <span className="h-px w-8 bg-white/15" />
-        <span>HYD · 17.385°N</span>
-        <span className="h-px w-8 bg-white/15" />
-        <span>CS · ENG · 2026</span>
-      </div>
+        className="mx-auto mb-16 h-px w-full max-w-[420px] bg-gradient-to-r from-transparent via-[color:var(--red)]/40 to-transparent"
+      />
 
       {/* Name — two-line stacked massive type */}
       <h1
-        className="font-display mx-auto font-medium text-white"
+        className="font-display mx-auto font-medium text-white drop-shadow-[0_0_25px_rgba(0,0,0,0.45)] will-change-[filter,transform]"
         style={{
-          fontSize: "clamp(3.6rem, 14vw, 14rem)",
-          letterSpacing: "-0.055em",
-          lineHeight: 0.86,
+          fontSize: "clamp(3.4rem, 12vw, 12.5rem)",
+          letterSpacing: "-0.042em",
+          lineHeight: 0.92,
         }}
       >
         <span className="block overflow-hidden">
-          <span ref={firstRef} className="inline-block">HARSHITH</span>
+          <span
+            ref={firstRef}
+            className="inline-block drop-shadow-[0_0_24px_rgba(0,0,0,0.42)]"
+            style={{ opacity: 0.85, transform: "scale(0.88)", willChange: "transform, opacity" }}
+          >
+            HARSHITH
+          </span>
         </span>
+
         <span className="block overflow-hidden">
-          <span ref={lastRef} className="text-grad inline-block">GAMPA</span>
+          <span
+            ref={lastRef}
+            className="text-grad inline-block drop-shadow-[0_0_24px_rgba(0,0,0,0.42)]"
+            style={{ opacity: 0.85, transform: "scale(0.88)", willChange: "transform, opacity" }}
+          >
+            GAMPA
+          </span>
         </span>
       </h1>
 
       {/* Typewriter role */}
       <div
         ref={typerRef}
-        className="font-mono mx-auto mt-8 flex items-center justify-center gap-2 text-sm tracking-[0.18em] text-white/75 sm:text-base"
+        className="font-mono mx-auto mt-7 flex items-center justify-center gap-2 text-sm tracking-[0.18em] text-white sm:text-base"
       >
         <span className="text-[color:var(--red)]">{`>`}</span>
         <span>{role}</span>
@@ -138,36 +144,50 @@ export function HeroCopy({ startKey }: Props) {
       </div>
 
       {/* Tagline */}
-      <p ref={taglineRef} className="mx-auto mt-5 max-w-xl text-sm text-white/55 sm:text-base">
-        Turning ideas into reality — one line at a time.
+      <p ref={taglineRef} className="mx-auto mt-11 max-w-xl text-sm text-white/70 sm:text-wide">
+        First-year CS student. Already experimenting with code, AI, and ideas.
       </p>
 
       {/* CTAs */}
-      <div ref={ctaRef} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <MagneticButton variant="gradient" onClick={() => goTo("work")} strength={0.4}>
-          View Projects <ArrowUpRight className="size-4" />
+      <div ref={ctaRef} className="relative z-10 flex items-center gap-2 justify-center mt-4">
+        <div className="pointer-events-none absolute inset-x-75 -bottom-4 h-10 rounded-full bg-orange-500/10 blur-3xl" />
+        <MagneticButton
+          variant="gradient"
+          onClick={() => goTo("work")}
+          strength={0.4}
+          className="h-10 rounded-xl  px-6 text-[13px] font-medium tracking-[0.08em] backdrop-blur-xl"
+        >
+          Explore Work
+          <ArrowUpRight className="size-4" />
         </MagneticButton>
-        <MagneticButton onClick={() => goTo("contact")}>
-          Resume <FileText className="size-4" />
+
+        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+        <MagneticButton
+          onClick={() => goTo("contact")}
+          className="h-10 rounded-xl border border-white/16  px-6 text-[13px] font-medium tracking-[0.08em] text-white backdrop-blur-xl hover:border-white/50"
+        >
+          View Résumé
+          <FileText className="size-4" />
         </MagneticButton>
       </div>
 
       {/* Telemetry chips */}
       <div
         ref={telemRef}
-        className="font-mono mx-auto mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] tracking-[0.32em] text-white/40"
+        className="font-mono mx-auto mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] tracking-[0.32em] text-white/40"
       >
         <span className="flex items-center gap-2">
           <span className="inline-block size-1 rounded-full bg-[color:var(--gold)]" />
-          FPS · 60
+          LAST COMMIT · TODAY
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block size-1 rounded-full bg-[color:var(--orange)]" />
-          LATENCY · 12MS
+          STACK · C / PYTHON / JAVA
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block size-1 rounded-full bg-[color:var(--red)]" />
-          BUILD · v2.6.0
+          STATUS · BUILDING
         </span>
       </div>
     </div>

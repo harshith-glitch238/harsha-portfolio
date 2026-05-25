@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HeroScene } from "./HeroScene";
+const HeroScene = lazy(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })));
 import { HeroCopy } from "./HeroCopy";
 import { HeroMarquee } from "./HeroMarquee";
 import { HeroMeta } from "./HeroMeta";
@@ -24,8 +24,8 @@ export function Hero({ startKey }: Props) {
       // Slow pulsing glow
       if (glowRef.current) {
         gsap.to(glowRef.current, {
-          opacity: 0.85,
-          scale: 1.08,
+          opacity: 0.45,
+          scale: 1.04,
           duration: 4.2,
           ease: "sine.inOut",
           yoyo: true,
@@ -41,16 +41,16 @@ export function Hero({ startKey }: Props) {
           const p = self.progress;
           if (copyWrapRef.current) {
             gsap.set(copyWrapRef.current, {
-              yPercent: -p * 28,
-              opacity: 1 - p * 0.9,
-              filter: `blur(${p * 8}px)`,
+              yPercent: -p * 16,
+              opacity: 1 - p * 0.75,
+              filter: `blur(${p * 4}px)`,
             });
           }
           if (sceneWrapRef.current) {
             gsap.set(sceneWrapRef.current, {
-              yPercent: p * 14,
-              scale: 1 + p * 0.06,
-              opacity: 1 - p * 0.55,
+              yPercent: p * 8,
+              scale: 1 + p * 0.025,
+              opacity: 1 - p * 0.35,
             });
           }
         },
@@ -63,12 +63,20 @@ export function Hero({ startKey }: Props) {
     <section
       ref={rootRef}
       id="top"
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden"
+      className="relative min-h-screen overflow-hidden bg-zinc-950"
       style={{
-        background:
-          "radial-gradient(120% 80% at 50% 30%, #0d0005 0%, #06060c 55%, #000408 100%)",
+        background: "radial-gradient(120% 80% at 50% 30%, #0d0005 0%, #06060c 55%, #000408 100%)",
       }}
     >
+      {/* Ambient radial light */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_45%)]" />
+
+      {/* Ambient radial balance light */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,80,40,0.08),transparent_48%)]" />
+
+      {/* Noise overlay */}
+      <div className="absolute inset-0 opacity-[0.015] mix-blend-soft-light bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+
       {/* 1. Subtle technical grid */}
       <div
         aria-hidden
@@ -77,10 +85,8 @@ export function Hero({ startKey }: Props) {
           backgroundImage:
             "linear-gradient(rgba(232,0,45,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(232,0,45,0.7) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 35%, transparent 80%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse at center, black 35%, transparent 80%)",
+          maskImage: "radial-gradient(ellipse at center, black 35%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse at center, black 35%, transparent 80%)",
         }}
       />
 
@@ -88,17 +94,21 @@ export function Hero({ startKey }: Props) {
       <div
         ref={glowRef}
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[80vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 opacity-60"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[70vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 opacity-25"
         style={{
           background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(232,0,45,0.55) 0%, rgba(255,107,53,0.28) 35%, rgba(255,215,0,0.10) 55%, transparent 75%)",
-          filter: "blur(40px)",
+            "radial-gradient(50% 50% at 50% 50%, rgba(193,18,31,0.32) 55%, rgba(232,93,4,0.16) 35%, rgba(255,186,8,0.04) 55%, transparent 75%)",
+          filter: "blur(70px)",
         }}
       />
 
       {/* 3. Three.js scene */}
       <div ref={sceneWrapRef} className="absolute inset-0 z-[2]">
-        {mounted && <HeroScene />}
+        {mounted && (
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
+        )}
       </div>
 
       {/* 4. Top + bottom fades */}
@@ -118,8 +128,7 @@ export function Hero({ startKey }: Props) {
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[3]"
         style={{
-          background:
-            "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.65) 100%)",
+          background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.65) 100%)",
         }}
       />
 
@@ -140,20 +149,20 @@ export function Hero({ startKey }: Props) {
 
 function SideRail({ side }: { side: "left" | "right" }) {
   const pos = side === "left" ? "left-4 lg:left-6" : "right-4 lg:right-6";
-  const align = side === "left" ? "items-start" : "items-end";
+  const align = "items-center";
   return (
     <div
       aria-hidden
       className={`pointer-events-none absolute top-1/2 z-[3] hidden -translate-y-1/2 flex-col gap-3 md:flex ${pos} ${align}`}
     >
       <span className="font-mono text-[9px] tracking-[0.4em] text-white/30">
-        {side === "left" ? "SECTOR · 01" : "TELEMETRY · LIVE"}
+        {side === "left" ? "HG · CSE" : "LIVE · PORTFOLIO"}
       </span>
       <span className="h-24 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
       <span className="inline-block size-1 animate-breathe rounded-full bg-[color:var(--red)]" />
       <span className="h-24 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
       <span className="font-mono text-[9px] tracking-[0.4em] text-white/30">
-        {side === "left" ? "HG · 26" : "v2.6.0"}
+        {side === "left" ? "EST · 2026" : "v2.6.0"}
       </span>
     </div>
   );

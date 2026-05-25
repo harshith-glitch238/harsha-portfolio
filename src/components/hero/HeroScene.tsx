@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three";
-
+// 1. Import only the specific constants and classes we actually use
+import { AdditiveBlending, BackSide, CanvasTexture } from "three";
+// 2. Import types separately (types are stripped during the build and take up 0 KB)
+import type { Mesh, Points, PointLight } from "three";
 function CameraRig() {
   const { camera } = useThree();
   const target = useRef({ x: 0, y: 0 });
@@ -29,7 +31,7 @@ function CameraRig() {
 }
 
 function Icosahedron() {
-  const mesh = useRef<THREE.Mesh>(null!);
+  const mesh = useRef<Mesh>(null!);
   useFrame((_, dt) => {
     if (!mesh.current) return;
     mesh.current.rotation.y += dt * 0.035;
@@ -43,7 +45,7 @@ function Icosahedron() {
         wireframe
         transparent
         opacity={0.18}
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         depthWrite={false}
       />
     </mesh>
@@ -51,7 +53,7 @@ function Icosahedron() {
 }
 
 function Core() {
-  const mesh = useRef<THREE.Mesh>(null!);
+  const mesh = useRef<Mesh>(null!);
   useFrame((state) => {
     if (!mesh.current) return;
     const t = state.clock.elapsedTime;
@@ -65,7 +67,7 @@ function Core() {
         color={"#ff7a2f"}
         transparent
         opacity={0.54}
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         depthWrite={false}
         toneMapped={false}
       />
@@ -74,7 +76,7 @@ function Core() {
 }
 
 function CoreGlow() {
-  const glow = useRef<THREE.Mesh>(null!);
+  const glow = useRef<Mesh>(null!);
   useFrame((state) => {
     if (!glow.current) return;
     const t = state.clock.elapsedTime;
@@ -88,9 +90,9 @@ function CoreGlow() {
         color={"#ff9a4d"}
         transparent
         opacity={0.09}
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         depthWrite={false}
-        side={THREE.BackSide}
+        side={BackSide}
         toneMapped={false}
       />
     </mesh>
@@ -98,7 +100,7 @@ function CoreGlow() {
 }
 
 function OrbitalRing({ radius = 2.4, tilt = 0.6, color = "#ffd700", speed = 0.25 }) {
-  const ref = useRef<THREE.Mesh>(null!);
+  const ref = useRef<Mesh>(null!);
   useFrame((_, dt) => {
     if (ref.current) ref.current.rotation.z += dt * speed;
   });
@@ -109,7 +111,7 @@ function OrbitalRing({ radius = 2.4, tilt = 0.6, color = "#ffd700", speed = 0.25
         color={color}
         transparent
         opacity={0.08}
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         depthWrite={false}
       />
     </mesh>
@@ -117,7 +119,7 @@ function OrbitalRing({ radius = 2.4, tilt = 0.6, color = "#ffd700", speed = 0.25
 }
 
 function Particles({ count = 800 }: { count?: number }) {
-  const ref = useRef<THREE.Points>(null!);
+  const ref = useRef<Points>(null!);
   const circleTexture = useMemo(() => {
     const size = 64;
     const canvas = document.createElement("canvas");
@@ -140,7 +142,7 @@ function Particles({ count = 800 }: { count?: number }) {
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, size, size);
     }
-    return new THREE.CanvasTexture(canvas);
+    return new CanvasTexture(canvas);
   }, []);
 
   const positions = useRef<Float32Array>(
@@ -185,8 +187,8 @@ function Particles({ count = 800 }: { count?: number }) {
 }
 
 function CinematicLights() {
-  const a = useRef<THREE.PointLight>(null!);
-  const b = useRef<THREE.PointLight>(null!);
+  const a = useRef<PointLight>(null!);
+  const b = useRef<PointLight>(null!);
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (a.current) {

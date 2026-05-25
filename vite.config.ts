@@ -5,13 +5,23 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import react from '@vitejs/plugin-react'
+import viteCompression from 'vite-plugin-compression';
+
 // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
 // @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
 export default defineConfig({
-  plugins: [react()],
   tanstackStart: {
     server: { entry: "server" },
   },
-
-})  
+  
+  // All standard Vite configurations (like plugins and build limits) MUST go inside this 'vite' object
+  vite: {
+    plugins: [
+      // Notice we removed react() because Lovable injects it for you!
+      viteCompression({ algorithm: 'brotliCompress' }),
+    ],
+    build: {
+      chunkSizeWarningLimit: 1000, 
+    }
+  }
+});

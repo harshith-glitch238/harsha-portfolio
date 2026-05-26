@@ -1,7 +1,14 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-const HeroScene = lazy(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })));
+const HeroScene =
+  typeof window !== "undefined"
+    ? lazy(() =>
+        import("./HeroScene").then((m) => ({
+          default: m.HeroScene,
+        }))
+      )
+    : () => null;
 import { HeroCopy } from "./HeroCopy";
 import { HeroMarquee } from "./HeroMarquee";
 import { HeroMeta } from "./HeroMeta";
@@ -13,9 +20,7 @@ export function Hero({ startKey }: Props) {
   const sceneWrapRef = useRef<HTMLDivElement>(null);
   const copyWrapRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!rootRef.current) return;
@@ -104,11 +109,9 @@ export function Hero({ startKey }: Props) {
 
       {/* 3. Three.js scene */}
       <div ref={sceneWrapRef} className="absolute inset-0 z-[2]">
-        {mounted && (
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
-        )}
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
       </div>
 
       {/* 4. Top + bottom fades */}

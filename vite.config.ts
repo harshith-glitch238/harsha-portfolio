@@ -21,7 +21,7 @@ export default defineConfig({
       viteCompression({ algorithm: 'brotliCompress' }),
     ],
     build: {
-      chunkSizeWarningLimit: 1000, 
+      chunkSizeWarningLimit: 1200, 
     }
   }
 });

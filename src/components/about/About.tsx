@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { splitChars } from "../../lib/splitText";
-import profilePhoto from "../../assets/me.png";
+import profilePhoto from "../../assets/me.webp";
 
 const STATS = [
   { k: "18", l: "AGE · YRS" },
